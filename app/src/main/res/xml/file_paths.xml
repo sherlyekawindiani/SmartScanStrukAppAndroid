@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Direktori sementara untuk foto kamera struk melalui FileProvider -->
+    <cache-path
+        name="struk_camera_images"
+        path="camera_captures/" />
+    <files-path
+        name="struk_saved_images"
+        path="images/" />
+</paths>

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/card_struk_item"
+    style="@style/Widget.SmartScanStruk.Card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginVertical="@dimen/spacing_xs"
+    android:clickable="true"
+    android:focusable="true"
+    app:cardCornerRadius="@dimen/radius_card_md"
+    app:contentPadding="14dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <FrameLayout
+            android:id="@+id/container_struk_icon"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:background="@drawable/bg_icon_container"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:id="@+id/iv_struk_icon"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_gravity="center"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_receipt_24"
+                app:tint="?attr/colorPrimary" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/tv_struk_keterangan"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="@dimen/spacing_sm"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAppearance="@style/TextAppearance.SmartScanStruk.Title"
+            android:textSize="15sp"
+            app:layout_constraintEnd_toStartOf="@id/tv_struk_total"
+            app:layout_constraintStart_toEndOf="@id/container_struk_icon"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Belanja Bulanan Minimarket" />
+
+        <TextView
+            android:id="@+id/tv_struk_kode"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAppearance="@style/TextAppearance.SmartScanStruk.Caption"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="@id/tv_struk_keterangan"
+            app:layout_constraintTop_toBottomOf="@id/tv_struk_keterangan"
+            tools:text="STR-20261216-01" />
+
+        <TextView
+            android:id="@+id/tv_struk_separator"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="6dp"
+            android:text="@string/bullet_separator"
+            android:textAppearance="@style/TextAppearance.SmartScanStruk.Caption"
+            app:layout_constraintBaseline_toBaselineOf="@id/tv_struk_kode"
+            app:layout_constraintStart_toEndOf="@id/tv_struk_kode" />
+
+        <TextView
+            android:id="@+id/tv_jumlah_barang"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/spacing_sm"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAppearance="@style/TextAppearance.SmartScanStruk.Caption"
+            app:layout_constraintBaseline_toBaselineOf="@id/tv_struk_kode"
+            app:layout_constraintEnd_toStartOf="@id/tv_struk_total"
+            app:layout_constraintStart_toEndOf="@id/tv_struk_separator"
+            tools:text="4 barang" />
+
+        <TextView
+            android:id="@+id/tv_struk_total"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.SmartScanStruk.Amount"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Rp 145.000" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>

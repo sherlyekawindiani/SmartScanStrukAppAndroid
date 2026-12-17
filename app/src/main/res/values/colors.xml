@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand Palette Utama -->
+    <color name="brand_teal_primary">#0A5A60</color>
+    <color name="brand_teal_secondary">#157A82</color>
+    <color name="brand_gold_accent">#F9D06B</color>
+
+    <!-- Token Warna Semantik (Light Mode) -->
+    <color name="color_primary">@color/brand_teal_primary</color>
+    <color name="color_on_primary">#FFFFFF</color>
+    <color name="color_primary_container">#C7EEF0</color>
+    <color name="color_on_primary_container">#002022</color>
+
+    <color name="color_secondary">@color/brand_teal_secondary</color>
+    <color name="color_on_secondary">#FFFFFF</color>
+    <color name="color_secondary_container">#D5F1F3</color>
+    <color name="color_on_secondary_container">#042629</color>
+
+    <color name="color_accent_gold">@color/brand_gold_accent</color>
+    <color name="color_on_accent_gold">#2A1F00</color>
+    <color name="color_accent_gold_container">#FFF2CC</color>
+
+    <!-- Permukaan & Latar Belakang Bersih -->
+    <color name="color_background">#F5F8F8</color>
+    <color name="color_on_background">#131D1E</color>
+    <color name="color_surface">#FFFFFF</color>
+    <color name="color_on_surface">#131D1E</color>
+    <color name="color_surface_card">#FFFFFF</color>
+    <color name="color_surface_variant">#E4EDED</color>
+    <color name="color_on_surface_variant">#4A5A5C</color>
+    <color name="color_outline">#C5D4D6</color>
+    <color name="color_outline_variant">#DCE7E8</color>
+
+    <!-- Peringatan Oranye Lembut (Field Perlu Dicek Ulang) -->
+    <color name="color_warning_bg">#FFF4E5</color>
+    <color name="color_warning_border">#FFB74D</color>
+    <color name="color_warning_text">#8D4700</color>
+    <color name="color_warning_icon">#E67E22</color>
+
+    <!-- Status Error & Sukses -->
+    <color name="color_error">#BA1A1A</color>
+    <color name="color_on_error">#FFFFFF</color>
+    <color name="color_error_container">#FFDAD6</color>
+    <color name="color_on_error_container">#410002</color>
+    <color name="color_success">#1B7A43</color>
+    <color name="color_success_bg">#E4F5EB</color>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Token atribut semantik untuk mendukung Light Mode & Dark Mode secara konsisten -->
+    <attr name="colorSurfaceCard" format="reference|color" />
+    <attr name="colorAccentGold" format="reference|color" />
+    <attr name="colorOnAccentGold" format="reference|color" />
+    <attr name="colorAccentGoldContainer" format="reference|color" />
+
+    <!-- Token peringatan oranye lembut untuk field/item yang perlu dicek ulang -->
+    <attr name="colorWarningBackground" format="reference|color" />
+    <attr name="colorWarningBorder" format="reference|color" />
+    <attr name="colorWarningText" format="reference|color" />
+    <attr name="colorWarningIcon" format="reference|color" />
+
+    <!-- Token status sukses -->
+    <attr name="colorSuccess" format="reference|color" />
+    <attr name="colorSuccessBackground" format="reference|color" />
+</resources>

@@ -1,0 +1,495 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root_detail"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:attr/colorBackground"
+    tools:context=".ui.detail.DetailActivity">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/app_bar_detail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?android:attr/colorBackground"
+        app:elevation="0dp">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar_detail"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            app:navigationContentDescription="@string/scan_cd_back"
+            app:navigationIcon="@drawable/ic_arrow_back_24"
+            app:title="@string/title_detail_activity" />
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scroll_detail"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingBottom="104dp"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/spacing_md"
+            android:paddingTop="@dimen/spacing_sm"
+            android:paddingBottom="@dimen/spacing_lg">
+
+            <!-- Indikator Loading -->
+            <com.google.android.material.progressindicator.LinearProgressIndicator
+                android:id="@+id/progress_detail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:indeterminate="true"
+                android:visibility="gone" />
+
+            <!-- Banner Status Tersimpan (ditampilkan setelah simpan dari validasi) -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_status_detail"
+                style="@style/Widget.SmartScanStruk.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:visibility="gone"
+                app:cardBackgroundColor="?attr/colorSuccessBackground"
+                app:contentPadding="14dp"
+                app:strokeColor="?attr/colorSuccess"
+                tools:visibility="visible">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:id="@+id/iv_status_icon"
+                        android:layout_width="26dp"
+                        android:layout_height="26dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_check_circle_24"
+                        app:tint="?attr/colorSuccess" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tv_detail_status_title"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textAppearance="@style/TextAppearance.SmartScanStruk.Title"
+                            android:textColor="?attr/colorSuccess"
+                            tools:text="Struk tersimpan" />
+
+                        <TextView
+                            android:id="@+id/tv_detail_status_subtitle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:textAppearance="@style/TextAppearance.SmartScanStruk.Caption"
+                            tools:text="Data struk telah dicatat ke riwayat belanja Anda." />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Pesan jika data tidak ditemukan -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_detail_not_found"
+                style="@style/Widget.SmartScanStruk.Card.Warning"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/tv_detail_not_found"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/detail_error_not_found"
+                    android:textAppearance="@style/TextAppearance.SmartScanStruk.Body"
+                    android:textColor="?attr/colorWarningText" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Kartu Ringkasan Atas Struk -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_info_struk"
+                style="@style/Widget.SmartScanStruk.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="@dimen/spacing_sm"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/detail_label_keterangan"
+                                android:textAppearance="@style/TextAppearance.SmartScanStruk.Caption" />
+
+                            <TextView
+                                android:id="@+id/tv_detail_keterangan"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:textAppearance="@style/TextAppearance.SmartScanStruk.Headline"
+                                tools:text="Belanja mingguan minimarket" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tv_detail_id_badge"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_badge_pill"
+                            android:paddingHorizontal="10dp"
+                            android:paddingVertical="5dp"
+                            android:textAppearance="@style/TextAppearance.SmartScanStruk.Caption"
+                            android:textColor="?attr/colorOnSurface"
+                            android:textStyle="bold"
+                            tools:text="ID #1" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="@string/detail_label_total"
+                        android:textAppearance="@style/TextAppearance.SmartScanStruk.Caption" />
+
+                    <TextView
+                        android:id="@+id/tv_detail_total"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:textAppearance="@style/TextAppearance.SmartScanStruk.AmountLarge"
+                        tools:text="Rp 145.000" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginVertical="14dp"
+                        android:background="?attr/colorOutlineVariant" />
+
+                    <!-- Kode Struk -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/detail_label_kode"
+                            android:textAppearance="@style/TextAppearance.SmartScanStruk.Caption" />
+
+                        <TextView
+                            android:id="@+id/tv_detail_kode"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textAppearance="@style/TextAppearance.SmartScanStruk.Body"
+                            android:textStyle="bold"
+                            tools:text="STR-20261217-001" />
+                    </LinearLayout>
+
+                    <!-- Tanggal Transaksi -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/detail_label_tanggal"
+                            android:textAppearance="@style/TextAppearance.SmartScanStruk.Caption" />
+
+                        <TextView
+                            android:id="@+id/tv_detail_tanggal"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textAppearance="@style/TextAppearance.SmartScanStruk.Body"
+                            android:textStyle="bold"
+                            tools:text="17 Des 2026" />
+                    </LinearLayout>
+
+                    <!-- Timestamp created_at -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/detail_label_created_at"
+                            android:textAppearance="@style/TextAppearance.SmartScanStruk.Caption" />
+
+                        <TextView
+                            android:id="@+id/tv_detail_created_at"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textAppearance="@style/TextAppearance.SmartScanStruk.Caption"
+                            android:textColor="?attr/colorOnSurface"
+                            tools:text="17 Des 2026, 17:10" />
+                    </LinearLayout>
+
+                    <!-- Timestamp updated_at -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/detail_label_updated_at"
+                            android:textAppearance="@style/TextAppearance.SmartScanStruk.Caption" />
+
+                        <TextView
+                            android:id="@+id/tv_detail_updated_at"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textAppearance="@style/TextAppearance.SmartScanStruk.Caption"
+                            android:textColor="?attr/colorOnSurface"
+                            tools:text="17 Des 2026, 17:20" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Kartu Foto Lampiran Struk -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_detail_foto"
+                style="@style/Widget.SmartScanStruk.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                android:visibility="gone"
+                app:contentPadding="12dp"
+                tools:visibility="visible">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.imageview.ShapeableImageView
+                        android:id="@+id/iv_detail_foto"
+                        android:layout_width="64dp"
+                        android:layout_height="64dp"
+                        android:background="?attr/colorSurfaceVariant"
+                        android:contentDescription="@string/detail_label_foto"
+                        android:scaleType="centerCrop"
+                        app:shapeAppearanceOverlay="@style/ShapeAppearance.SmartScanStruk.SmallComponent" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="12dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tv_detail_foto_title"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/detail_label_foto"
+                            android:textAppearance="@style/TextAppearance.SmartScanStruk.Title"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:id="@+id/tv_detail_foto_hint"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="@string/detail_foto_hint"
+                            android:textAppearance="@style/TextAppearance.SmartScanStruk.Caption"
+                            android:textColor="?attr/colorPrimary" />
+                    </LinearLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_detail_lihat_foto"
+                        style="@style/Widget.Material3.Button.TonalButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/detail_btn_lihat_foto" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Kartu Rincian Daftar Barang -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_detail_barang"
+                style="@style/Widget.SmartScanStruk.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/detail_label_rincian_barang"
+                            android:textAppearance="@style/TextAppearance.SmartScanStruk.Title" />
+
+                        <TextView
+                            android:id="@+id/tv_detail_jumlah_item"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_badge_pill"
+                            android:paddingHorizontal="10dp"
+                            android:paddingVertical="4dp"
+                            android:textAppearance="@style/TextAppearance.SmartScanStruk.Caption"
+                            android:textStyle="bold"
+                            tools:text="3 barang" />
+                    </LinearLayout>
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rv_detail_barang"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:nestedScrollingEnabled="false"
+                        tools:itemCount="3"
+                        tools:listitem="@layout/item_barang_detail" />
+
+                    <TextView
+                        android:id="@+id/tv_detail_empty_barang"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingVertical="8dp"
+                        android:text="@string/detail_empty_barang"
+                        android:textAppearance="@style/TextAppearance.SmartScanStruk.Caption"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/tv_detail_subtotal_barang"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:gravity="end"
+                        android:textAppearance="@style/TextAppearance.SmartScanStruk.Caption"
+                        android:textStyle="bold"
+                        android:visibility="gone"
+                        tools:text="Subtotal 3 barang: Rp 145.000"
+                        tools:visibility="visible" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Panel Aksi Bawah: Bagikan, Ubah, Hapus -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/card_detail_bottom_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        app:cardBackgroundColor="?attr/colorSurface"
+        app:cardCornerRadius="0dp"
+        app:cardElevation="8dp"
+        app:strokeWidth="0dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/spacing_md"
+            android:paddingTop="12dp"
+            android:paddingBottom="@dimen/spacing_md">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_bagikan_struk"
+                style="@style/Widget.SmartScanStruk.Button.Outlined"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:maxLines="1"
+                android:paddingHorizontal="8dp"
+                android:text="@string/detail_btn_bagikan"
+                app:icon="@drawable/ic_share_24"
+                app:iconGravity="textStart"
+                app:iconPadding="4dp"
+                app:iconSize="18dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_ubah_struk"
+                style="@style/Widget.SmartScanStruk.Button"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="4dp"
+                android:layout_weight="1"
+                android:maxLines="1"
+                android:paddingHorizontal="8dp"
+                android:text="@string/detail_btn_ubah"
+                app:icon="@drawable/ic_edit_note_24"
+                app:iconGravity="textStart"
+                app:iconPadding="4dp"
+                app:iconSize="18dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_hapus_struk"
+                style="@style/Widget.SmartScanStruk.Button.Outlined"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:maxLines="1"
+                android:paddingHorizontal="8dp"
+                android:text="@string/detail_btn_hapus"
+                android:textColor="?attr/colorError"
+                app:icon="@drawable/ic_delete_24"
+                app:iconGravity="textStart"
+                app:iconPadding="4dp"
+                app:iconSize="18dp"
+                app:iconTint="?attr/colorError"
+                app:strokeColor="?attr/colorError" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sudut membulat kartu & komponen (12dp - 16dp) -->
+    <dimen name="radius_card_sm">12dp</dimen>
+    <dimen name="radius_card_md">14dp</dimen>
+    <dimen name="radius_card_lg">16dp</dimen>
+    <dimen name="radius_input">12dp</dimen>
+    <dimen name="radius_button">12dp</dimen>
+    <dimen name="radius_badge">12dp</dimen>
+
+    <!-- Spasi standar -->
+    <dimen name="spacing_xs">4dp</dimen>
+    <dimen name="spacing_sm">8dp</dimen>
+    <dimen name="spacing_md">16dp</dimen>
+    <dimen name="spacing_lg">24dp</dimen>
+    <dimen name="spacing_xl">32dp</dimen>
+
+    <!-- Elevasi & Ketebalan Garis -->
+    <dimen name="card_elevation">1dp</dimen>
+    <dimen name="card_stroke_width">1dp</dimen>
+    <dimen name="warning_stroke_width">1.5dp</dimen>
+</resources>

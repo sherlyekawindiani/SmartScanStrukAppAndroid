@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/scan_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:attr/colorBackground"
+    tools:context=".ui.scan.ScanActivity">
+
+    <!-- Header Layar 3: Membaca struk -->
+    <LinearLayout
+        android:id="@+id/layout_scan_header"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/spacing_sm"
+        android:paddingVertical="@dimen/spacing_sm"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_back"
+            style="@style/Widget.Material3.Button.IconButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:contentDescription="@string/scan_cd_back"
+            app:icon="@drawable/ic_arrow_back_24"
+            app:iconTint="?attr/colorOnBackground" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_xs"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tv_scan_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/title_scan_activity"
+                android:textAppearance="@style/TextAppearance.SmartScanStruk.Headline" />
+
+            <TextView
+                android:id="@+id/tv_scan_subtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/scan_subtitle_offline"
+                android:textAppearance="@style/TextAppearance.SmartScanStruk.Caption" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Pratinjau Foto Struk dengan Bingkai Pemindaian & Overlay Sorotan Baris Teks -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/card_preview"
+        style="@style/Widget.SmartScanStruk.Card"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginHorizontal="@dimen/spacing_md"
+        android:layout_marginTop="@dimen/spacing_xs"
+        android:layout_marginBottom="@dimen/spacing_md"
+        app:cardBackgroundColor="#101819"
+        app:contentPadding="0dp"
+        app:layout_constraintBottom_toTopOf="@id/card_status"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/layout_scan_header">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <ImageView
+                android:id="@+id/iv_receipt_preview"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/scan_cd_receipt_preview"
+                android:scaleType="fitCenter" />
+
+            <com.example.smartscanstruk.ui.scan.ScanOverlayView
+                android:id="@+id/scan_overlay_view"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <TextView
+                android:id="@+id/tv_preview_badge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|end"
+                android:layout_margin="@dimen/spacing_md"
+                android:background="@drawable/bg_badge_pill"
+                android:backgroundTint="?attr/colorPrimaryContainer"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="5dp"
+                android:text="@string/scan_badge_scanning"
+                android:textAppearance="@style/TextAppearance.SmartScanStruk.Caption"
+                android:textColor="?attr/colorOnPrimaryContainer"
+                android:textStyle="bold" />
+        </FrameLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Panel Status Bawah: Progres Bertahap 0-100% atau Pesan Error Ramah -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/card_status"
+        style="@style/Widget.SmartScanStruk.Card"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/spacing_md"
+        android:layout_marginBottom="@dimen/spacing_md"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <!-- State Progres Pemindaian -->
+            <LinearLayout
+                android:id="@+id/layout_progress_state"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:id="@+id/iv_progress_icon"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_scan_24"
+                        app:tint="?attr/colorPrimary" />
+
+                    <TextView
+                        android:id="@+id/tv_step_label"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/spacing_sm"
+                        android:layout_weight="1"
+                        android:text="@string/scan_step_prepare"
+                        android:textAppearance="@style/TextAppearance.SmartScanStruk.Title"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/tv_progress_percent"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/spacing_sm"
+                        android:textAppearance="@style/TextAppearance.SmartScanStruk.Amount"
+                        tools:text="70%" />
+                </LinearLayout>
+
+                <com.google.android.material.progressindicator.LinearProgressIndicator
+                    android:id="@+id/progress_ocr"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_sm"
+                    android:max="100"
+                    android:progress="0"
+                    app:indicatorColor="?attr/colorPrimary"
+                    app:trackColor="?attr/colorSurfaceVariant"
+                    app:trackCornerRadius="6dp"
+                    app:trackThickness="8dp" />
+
+                <!-- Indikator 4 Tahap -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_sm"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tv_stage_image"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:paddingVertical="4dp"
+                        android:text="@string/scan_chip_image"
+                        android:textAppearance="@style/TextAppearance.SmartScanStruk.Caption"
+                        android:textSize="11sp" />
+
+                    <TextView
+                        android:id="@+id/tv_stage_text"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:paddingVertical="4dp"
+                        android:text="@string/scan_chip_text"
+                        android:textAppearance="@style/TextAppearance.SmartScanStruk.Caption"
+                        android:textSize="11sp" />
+
+                    <TextView
+                        android:id="@+id/tv_stage_header"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:paddingVertical="4dp"
+                        android:text="@string/scan_chip_header"
+                        android:textAppearance="@style/TextAppearance.SmartScanStruk.Caption"
+                        android:textSize="11sp" />
+
+                    <TextView
+                        android:id="@+id/tv_stage_items"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:paddingVertical="4dp"
+                        android:text="@string/scan_chip_items"
+                        android:textAppearance="@style/TextAppearance.SmartScanStruk.Caption"
+                        android:textSize="11sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- State Gagal / Tidak Terbaca -->
+            <LinearLayout
+                android:id="@+id/layout_error_state"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_badge_pill"
+                    android:backgroundTint="?attr/colorWarningBackground"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/spacing_sm">
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_warning_24"
+                        app:tint="?attr/colorWarningIcon" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/spacing_sm"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tv_error_title"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/scan_error_title"
+                            android:textAppearance="@style/TextAppearance.SmartScanStruk.WarningText"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            android:id="@+id/tv_error_message"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:textAppearance="@style/TextAppearance.SmartScanStruk.Caption"
+                            android:textColor="?attr/colorWarningText"
+                            tools:text="Teks pada foto belum terbaca jelas. Coba potret ulang atau isi manual." />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_md"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_isi_manual"
+                        style="@style/Widget.SmartScanStruk.Button.Outlined"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/spacing_sm"
+                        android:layout_weight="1"
+                        android:text="@string/scan_btn_manual"
+                        app:icon="@drawable/ic_edit_note_24" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_coba_lagi"
+                        style="@style/Widget.SmartScanStruk.Button"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/scan_btn_retry" />
+                </LinearLayout>
+            </LinearLayout>
+        </FrameLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

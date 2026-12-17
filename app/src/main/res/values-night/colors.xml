@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Token Warna Semantik (Dark Mode) -->
+    <color name="color_primary">#56C2CA</color>
+    <color name="color_on_primary">#00363A</color>
+    <color name="color_primary_container">@color/brand_teal_primary</color>
+    <color name="color_on_primary_container">#D6F6F8</color>
+
+    <color name="color_secondary">#7FD3DA</color>
+    <color name="color_on_secondary">#00363B</color>
+    <color name="color_secondary_container">@color/brand_teal_secondary</color>
+    <color name="color_on_secondary_container">#D6F6F8</color>
+
+    <color name="color_accent_gold">@color/brand_gold_accent</color>
+    <color name="color_on_accent_gold">#261A00</color>
+    <color name="color_accent_gold_container">#4E3D00</color>
+
+    <!-- Permukaan & Latar Belakang Gelap yang Nyaman -->
+    <color name="color_background">#0E1516</color>
+    <color name="color_on_background">#E2ECEC</color>
+    <color name="color_surface">#141E20</color>
+    <color name="color_on_surface">#E2ECEC</color>
+    <color name="color_surface_card">#1A2628</color>
+    <color name="color_surface_variant">#233133</color>
+    <color name="color_on_surface_variant">#B2C4C6</color>
+    <color name="color_outline">#3B4D4F</color>
+    <color name="color_outline_variant">#273638</color>
+
+    <!-- Peringatan Oranye Lembut (Dark Mode) -->
+    <color name="color_warning_bg">#33220D</color>
+    <color name="color_warning_border">#F5A623</color>
+    <color name="color_warning_text">#FFCC80</color>
+    <color name="color_warning_icon">#FFB74D</color>
+
+    <!-- Status Error & Sukses -->
+    <color name="color_error">#FFB4AB</color>
+    <color name="color_on_error">#690005</color>
+    <color name="color_error_container">#93000A</color>
+    <color name="color_on_error_container">#FFDAD6</color>
+    <color name="color_success">#6AD694</color>
+    <color name="color_success_bg">#133120</color>
+</resources>

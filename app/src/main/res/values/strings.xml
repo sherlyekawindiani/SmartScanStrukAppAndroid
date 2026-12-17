@@ -1,0 +1,142 @@
+<resources>
+    <string name="app_name">SmartScan Struk</string>
+
+    <!-- Layar 1: Struk Saya -->
+    <string name="title_struk_saya">Struk Saya</string>
+    <string name="subtitle_struk_saya">Rekap belanja &amp; arsip struk Anda</string>
+    <string name="mode_harian">Harian</string>
+    <string name="mode_bulanan">Bulanan</string>
+    <string name="btn_scan_struk">Scan struk</string>
+    <string name="label_riwayat_belanja">Riwayat Struk</string>
+    <string name="label_jumlah_barang">%1$d barang</string>
+    <string name="bullet_separator">•</string>
+    <string name="label_tren_pengeluaran">Tren pengeluaran</string>
+
+    <!-- Perbandingan Periode -->
+    <string name="comparison_naik">+%1$s dibanding %2$s</string>
+    <string name="comparison_turun">-%1$s dibanding %2$s</string>
+    <string name="comparison_sama">Sama dengan %1$s</string>
+    <string name="comparison_no_data">Belum ada pembanding %1$s</string>
+
+    <!-- Empty State & Undo Snackbar -->
+    <string name="empty_struk_title">Belum ada struk tersimpan</string>
+    <string name="empty_struk_subtitle">Ketuk tombol Scan struk di bawah untuk memotret atau mencatat belanja Anda.</string>
+    <string name="snackbar_struk_dihapus">Struk \"%1$s\" dihapus</string>
+    <string name="action_urungkan">Urungkan</string>
+
+    <!-- Layar 2: BottomSheet Tambah Struk -->
+    <string name="title_tambah_struk">Tambah struk</string>
+    <string name="desc_tambah_struk">Sistem membantu membaca tanggal, kode, daftar barang, dan total secara otomatis. Anda tetap dapat memeriksa hasilnya sebelum disimpan.</string>
+
+    <string name="option_gallery_title">Pilih dari galeri</string>
+    <string name="option_gallery_desc">Ambil foto struk yang sudah tersimpan di perangkat</string>
+
+    <string name="option_camera_title">Foto dengan kamera</string>
+    <string name="option_camera_desc">Potret langsung struk belanja yang baru diterima</string>
+
+    <string name="option_manual_title">Isi manual tanpa foto</string>
+    <string name="option_manual_desc">Catat transaksi belanja langsung tanpa pemindaian</string>
+
+    <string name="tips_foto_title">Tips memotret struk agar terbaca akurat</string>
+    <string name="tips_foto_content">Letakkan struk di permukaan datar dengan pencahayaan cukup, dan pastikan baris total terlihat jelas.</string>
+    <string name="error_camera_unavailable">Aplikasi kamera tidak tersedia di perangkat ini</string>
+    <string name="error_camera_file">Gagal menyiapkan file foto kamera</string>
+
+    <!-- Kerangka Activity Tujuan -->
+    <string name="title_scan_activity">Membaca struk</string>
+    <string name="title_validasi_activity">Validasi Struk</string>
+    <string name="title_detail_activity">Detail struk</string>
+    <string name="title_edit_activity">Ubah struk</string>
+
+    <!-- Layar 3: Membaca Struk -->
+    <string name="scan_subtitle_offline">Pemrosesan lokal gratis di perangkat</string>
+    <string name="scan_badge_scanning">Memindai</string>
+    <string name="scan_badge_detected">Teks terdeteksi</string>
+    <string name="scan_badge_failed">Gagal membaca</string>
+    <string name="scan_step_prepare">Menyiapkan pemindaian struk…</string>
+    <string name="scan_step_read_image">Membaca dan mengoptimalkan gambar…</string>
+    <string name="scan_step_recognize_text">Mengenali teks pada struk…</string>
+    <string name="scan_step_detect_header">Mendeteksi tanggal, kode, dan total…</string>
+    <string name="scan_step_detect_items">Mengenali daftar barang &amp; menyusun saran…</string>
+    <string name="scan_step_done">Pembacaan selesai, menyiapkan form…</string>
+    <string name="scan_chip_image">Gambar</string>
+    <string name="scan_chip_text">Teks</string>
+    <string name="scan_chip_header">Total &amp; Tgl</string>
+    <string name="scan_chip_items">Barang</string>
+    <string name="scan_error_title">Struk belum terbaca jelas</string>
+    <string name="scan_error_missing_uri">Foto struk tidak ditemukan. Silakan pilih ulang atau isi transaksi secara manual.</string>
+    <string name="scan_btn_retry">Coba Lagi</string>
+    <string name="scan_btn_manual">Isi Manual</string>
+    <string name="scan_percent_format">%1$d%%</string>
+    <string name="scan_cd_back">Kembali</string>
+    <string name="scan_cd_receipt_preview">Pratinjau foto struk yang sedang dipindai</string>
+
+    <!-- Layar 5: Detail Struk -->
+    <string name="detail_status_saved_title">Struk tersimpan</string>
+    <string name="detail_status_saved_subtitle">Data struk telah dicatat ke riwayat belanja Anda.</string>
+    <string name="detail_status_archived_title">Tersimpan di arsip</string>
+    <string name="detail_status_archived_subtitle">Ringkasan struk dan rincian item belanja.</string>
+    <string name="detail_id_badge_format">ID #%1$d</string>
+    <string name="detail_id_badge_unknown">ID -</string>
+    <string name="detail_label_kode">Kode struk</string>
+    <string name="detail_label_tanggal">Tanggal transaksi</string>
+    <string name="detail_label_keterangan">Keterangan</string>
+    <string name="detail_label_total">Total harga</string>
+    <string name="detail_label_created_at">Dibuat pada</string>
+    <string name="detail_label_updated_at">Diperbarui pada</string>
+    <string name="detail_label_foto">Foto lampiran struk</string>
+    <string name="detail_foto_hint">Ketuk untuk perbesar</string>
+    <string name="detail_foto_empty">Tanpa foto lampiran</string>
+    <string name="detail_btn_lihat_foto">Perbesar</string>
+    <string name="detail_label_rincian_barang">Rincian daftar barang</string>
+    <string name="detail_empty_barang">Tidak ada rincian item barang tercatat untuk struk ini.</string>
+    <string name="detail_subtotal_barang_format">Subtotal %1$d barang: %2$s</string>
+    <string name="detail_btn_bagikan">Bagikan</string>
+    <string name="detail_btn_ubah">Ubah</string>
+    <string name="detail_btn_hapus">Hapus</string>
+    <string name="detail_btn_kembali">Kembali ke Struk Saya</string>
+    <string name="detail_error_not_found">Data struk tidak ditemukan atau sudah dihapus.</string>
+    <string name="detail_qty_price_format">%1$d x %2$s</string>
+    <string name="detail_share_chooser_title">Bagikan ringkasan struk</string>
+    <string name="detail_share_unavailable">Tidak ada aplikasi yang dapat menerima bagikan teks</string>
+    <string name="detail_foto_unavailable">Tidak ada foto struk terlampir</string>
+    <string name="detail_foto_load_error">Foto struk tidak dapat ditampilkan</string>
+    <string name="detail_btn_tutup_foto">Tutup</string>
+    <string name="detail_update_success">Perubahan struk berhasil disimpan</string>
+
+    <!-- Layar 7: Dialog Hapus Struk -->
+    <string name="dialog_hapus_title">Hapus struk ini?</string>
+    <string name="dialog_hapus_message">Data struk \"%1$s\" beserta seluruh daftar barang dan foto lampirannya akan dihapus secara permanen dan tidak dapat dibatalkan.</string>
+    <string name="dialog_hapus_confirm">Hapus</string>
+    <string name="dialog_hapus_cancel">Batal</string>
+    <string name="detail_hapus_gagal">Gagal menghapus struk. Silakan coba lagi.</string>
+
+    <!-- Layar 6: Ubah Struk -->
+    <string name="edit_lock_banner_title">Penyuntingan terbatas</string>
+    <string name="edit_lock_banner_desc">Nominal total harga, kode struk, daftar barang, dan bukti foto lampiran dikunci agar tetap sesuai dengan struk asli.</string>
+    <string name="edit_section_editable">Data yang dapat diubah</string>
+    <string name="edit_section_locked">Data terkunci (sesuai struk asli)</string>
+    <string name="edit_label_tanggal">Tanggal transaksi</string>
+    <string name="edit_hint_tanggal">Ketuk untuk pilih tanggal</string>
+    <string name="edit_label_keterangan">Keterangan belanja</string>
+    <string name="edit_chip_mingguan">Belanja mingguan</string>
+    <string name="edit_chip_dapur">Belanja dapur</string>
+    <string name="edit_chip_rumah">Kebutuhan rumah</string>
+    <string name="edit_label_kode">Kode struk (terkunci)</string>
+    <string name="edit_label_total">Total harga (terkunci)</string>
+    <string name="edit_label_foto">Foto lampiran (terkunci)</string>
+    <string name="edit_foto_locked_available">Foto lampiran tersimpan dan dikunci agar sesuai struk asli</string>
+    <string name="edit_foto_locked_empty">Tidak ada foto lampiran (input manual, terkunci)</string>
+    <string name="edit_badge_locked">Terkunci</string>
+    <string name="edit_label_daftar_barang">Daftar barang</string>
+    <string name="edit_barang_locked_note">Rincian item barang dikunci dan tidak dapat diubah agar sesuai dengan struk asli.</string>
+    <string name="edit_empty_barang">Tidak ada rincian item barang.</string>
+    <string name="edit_btn_simpan">Simpan perubahan</string>
+    <string name="edit_btn_menyimpan">Menyimpan…</string>
+    <string name="edit_error_keterangan_empty">Keterangan wajib diisi</string>
+    <string name="edit_error_keterangan_max">Keterangan maksimal %1$d karakter</string>
+    <string name="edit_error_tanggal_invalid">Tanggal transaksi tidak valid atau melebihi hari ini</string>
+    <string name="edit_error_save">Gagal menyimpan perubahan struk</string>
+    <string name="edit_error_not_found">Data struk tidak ditemukan</string>
+    <string name="edit_date_picker_title">Pilih tanggal transaksi</string>
+</resources>
